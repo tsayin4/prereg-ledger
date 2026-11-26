@@ -1,0 +1,73 @@
+no,line,read,date,metric,discovery,measurement,comparable,verdict,N,status
+1,Idiosyncratic vs systematic volatility split,measurement,,criteria met (1 of 5),,,no,fail,—,closed
+2,Cross-sectional single-score ranking (3 scores),measurement,,permutation p (3 scores),,,no,fail,—,closed
+3,Cross-sectional multivariate ridge model,measurement,,Spearman ρ,+0.01,−0.01,yes,fail,—,closed
+4,Order-book depth features (ridge),measurement,,taker Sharpe (train half → test half),+6.36,−1.25,yes,fail,—,closed
+5,AMM LP fee income vs atomic-arbitrage extraction,single slice,2026-09-09,arbitrage extraction / pool fee income (%),,+2.30,no,pass,—,"passed, not live"
+6,Memecoin directional after pool creation (8 cells),single slice,2026-09-10,"net return per trade, primary cell (%)",,−21.61,no,fail,—,closed
+7,"OI collapse + price acceleration, short (daily cell)",measurement,2026-09-11,calendar-day Sharpe,+4.95,−2.20,yes,fail,old ledger,closed
+8,Same OI cell with fixed ATR stop,measurement,2026-09-11,Sharpe,+4.17,−1.23,yes,fail,old ledger,closed
+9,Pre-unlock short (token cliff events),measurement,2026-09-11,permutation p,0.002,0.440,yes,fail,old ledger,closed
+10,"Retail-priority order probe (live, $100)",forward,,net bp per fill,,−1.40,no,fail,—,closed
+11,"OI cell + OI filter, short (sealed window)",sealed window,2026-09-12,Sharpe,+5.26,+0.59,yes,fail,old ledger,closed
+12,"Hedged OI rule, multi-year archive",back-slice,2026-09-12,hedged net return per trade (%),,−0.80,no,fail,old ledger,closed
+13,"Earlier blend, holdout (variant 1)",holdout,2026-09-14,total net Sharpe,+1.96,+1.15,yes,inconclusive,2126,closed
+14,"AMM LP net economics, survivorship-aware",single slice,2026-09-14,"median annual net return, major–stable pools (%)",,+22.50,no,pass,—,"passed, not live"
+15,Monthly regime forecast → strategy routing,single slice,2026-09-14,best gated Sharpe (always-on 5.35),,+5.41,no,fail,—,closed
+16,Next-month bull/bear forecast (8 rules),single slice,2026-09-14,best rule's Sharpe gap vs BTC buy-and-hold,,+0.21,no,fail,2124,closed
+17,LP pool-selection rules,single slice,2026-09-14,best rule's Sharpe gap vs baseline,,+0.45,no,fail,—,closed
+18,"Earlier blend, holdout (variant 2)",holdout,2026-09-15,blend Sharpe,+2.08,+0.76,yes,fail,2127,closed
+19,"Derivatives-data composite, 24 h horizon",measurement,2026-09-15,IC (24 h),+0.05,−0.02,yes,fail,2128,closed
+20,"Earlier blend, holdout (variant 3)",holdout,2026-09-16,blend Sharpe,+2.53,+0.18,yes,fail,2129,closed
+21,"Benchmark book, earlier version (16 Sep 2026), back-slice 2021–22",back-slice,2026-09-16,blend net Sharpe,+1.77,+0.68,yes,fail,2129,closed
+22,Spot-market signal family (3 signals × 60 configs),two-slice scan,2026-09-16,Sharpe,+0.89,+1.70,yes,fail,2132,closed
+23,Cross-venue premium / volume / funding divergence,two-slice scan,2026-09-16,Sharpe,−1.49,−1.63,yes,fail,2135,closed
+24,Range-to-return efficiency signal,measurement,2026-09-16,Sharpe,+1.43,+0.60,yes,fail,2139,closed
+25,Residualised microstructure signal,measurement,2026-09-16,Sharpe,+1.64,−0.39,yes,fail,2141,closed
+26,Gradient-boosted cross-sectional model (41 features),measurement,2026-09-17,walk-forward Sharpe,+1.76,−1.10,yes,fail,2143,closed
+27,Classic TA setups book (volume / Bollinger / RSI),measurement,2026-09-18,Sharpe (7.5 bp),+1.01,−2.23,yes,fail,2128,closed
+28,Range-position filter (support / resistance),measurement,2026-09-18,paired-difference t,+2.12,+0.36,yes,fail,2130,closed
+29,Parameter change of a benchmark input,measurement,2026-09-19,paired-difference t,+1.44,−0.31,yes,fail,2132,closed
+30,BTC-correlation basket blended into the benchmark,measurement,2026-09-20,ΔSharpe,+0.85,−2.17,yes,fail,2133,closed
+31,Signal-strength exposure gate (fixed thresholds),measurement,2026-09-20,ΔSharpe,+0.50,−0.02,yes,fail,2134,closed
+32,Survivor A (cross-sectional; now in the benchmark),measurement,2026-09-21,ΔSharpe,+0.57,+0.84,yes,pass,2136,live
+33,Survivor C (implementation),measurement,2026-09-27,ΔSharpe,+0.16,+0.16,yes,pass,2140,live
+34,New-listing announcement fade (short),measurement,2026-09-28,"t (60 min, short side)",−2.80,+0.14,no,fail,2141,closed
+35,Survivor A extension,forward,2026-09-29,ΔSharpe,,+0.39,no,pass,2144,live
+36,Liquidation-cascade continuation (forward),forward,2026-09-29,mean return per trade (%),+2.40,−5.35,no,fail,2143,closed
+37,Survivor A variant,measurement,2026-09-30,ΔSharpe,+0.13,+0.12,yes,fail,2146,closed
+38,Signal-strength exposure gate (rolling thresholds),measurement,2026-09-30,ΔSharpe,−0.33,−0.97,yes,fail,2149,closed
+39,Benchmark parameter change,measurement,2026-09-30,ΔSharpe,+0.12,−0.15,yes,fail,2149,closed
+40,"CFTC COT leveraged funds, contrarian BTC",discovery gate,2026-10-13,net Sharpe,+0.45,,no,fail,2150,closed
+41,"CFTC COT, beta-neutralised",discovery gate,2026-10-13,net Sharpe,+0.55,,no,fail,2151,closed
+42,Triple conjunction cascade (OI × funding × price),discovery gate,2026-10-13,Sharpe,−0.75,,no,fail,2152,closed
+43,Memecoin graduation classifier,single slice,2026-10-16,precision@50 (%),,+100.00,no,fail,2153,closed
+44,Variance risk premium (short vol),single slice,2026-10-16,Sharpe (full sample),,+0.32,no,fail,2154,closed
+45,Meta-labelling of benchmark positions,discovery gate,2026-10-16,ΔSharpe,−0.43,,no,fail,2155,closed
+46,Residual-autocorrelation regime × short-term reversal,measurement,2026-10-22,ΔSharpe,+0.36,−0.31,yes,fail,2169,closed
+47,Passed F (implementation variant),measurement,2026-10-22,ΔSharpe,+0.29,+0.08,yes,pass,2170,"passed, not live"
+48,"Family D, base rule",measurement,2026-10-22,Sharpe (2.73 bp),+3.30,+4.93,yes,pass,2171,"passed, not live"
+49,"Family D, base rule, back-slice",back-slice,2026-10-22,Sharpe (2.73 bp),+3.30,+1.06,yes,fail,2172,closed
+50,"Family D, thresholded rule",measurement,2026-10-23,Sharpe (2.73 bp),+4.79,+4.97,yes,pass,2173,"passed, not live"
+51,"Family D, variant 2",measurement,2026-10-23,Sharpe (2.73 bp),+2.48,+3.67,yes,pass,2174,"passed, not live"
+52,Large-cap spot–perp funding harvest,measurement,2026-10-24,Sharpe (15.5 bp),+8.53,+0.27,yes,fail,2176,closed
+53,Options-expiry Friday intraday pattern (BTC/ETH),measurement,2026-10-24,annual Sharpe,+1.79,−1.15,yes,fail,2178,closed
+54,"Family D, thresholded rule, back-slice",back-slice,2026-10-25,Sharpe (2.73 bp),+4.79,+2.02,yes,pass,2179,"passed, not live"
+55,"Family D, variant 3 (higher cost)",measurement,2026-10-27,Sharpe (higher cost),+4.68,+3.41,yes,pass,2180,"passed, not live"
+56,Passed E (implementation),measurement,2026-10-27,ΔSharpe (6 bp),+0.11,+0.10,yes,pass,2181,"passed, not live"
+57,Per-coin profit lock,measurement,2026-10-29,ΔSharpe,+0.19,−0.09,yes,fail,2182,closed
+58,"Pre-unlock short, forward point-in-time",forward,2026-10-30,permutation p,0.002,0.890,yes,fail,2183,closed
+59,"OI collapse short, forward",forward,≥2026-11-12,calendar Sharpe,+6.60,,,pending,—,pending
+60,"OI rule market-neutral, forward",forward,≥2026-11-12,,,,,pending,—,pending
+61,"Family D variants, forward",forward,"sample-size trigger, or 2026-11-16",,,,,pending,—,pending
+62,"Family D extension, forward",forward,"sample-size trigger, or 2027-01-31",,,,,pending,—,pending
+63,"Survivor A variant, forward",forward,≥2027-01-15,,,,,pending,—,pending
+64,"Large-cap funding harvest, lower threshold, forward",forward,2027-01-24,Sharpe,+6.58,,,pending,—,pending
+65,On-chain perp DEX signal,forward,discovery 2027-01-02; measurement on or after 2027-07-01,,,,,pending,—,pending
+66,Spot-listing announcement → perp long (latency),forward,"≥ 15 events, or 2027-10-31",ort net bp,+537.00,,,pending,—,pending
+67,Memecoin access / fill feasibility probe,forward,not run,,,,,pending,—,pending
+68,"Spot-market signal, untouched back-slice 2020–21",back-slice,2026-11-03,Sharpe (5.9 bp),+0.89,+1.30,yes,fail,2185,closed
+69,Survivor A refinement,discovery gate,2026-11-03,ΔSharpe,+0.01,,no,fail,—,closed
+70,Leverage-tier tightening → forced-deleveraging trade (72 h),discovery gate,2026-11-03,announcement-cluster t (net of 25 bp),−0.41,,no,fail,—,closed
+71,Benchmark component review (sealed),forward,2027-01-03,,,,,pending,—,pending
+72,"On-chain large-wallet signal, forward",forward,≥2027-02-02,,,,,pending,—,pending
